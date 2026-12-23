@@ -12,6 +12,9 @@
         body {
             margin: 0;
             padding: 0;
+            color:white;
+            overflow-y: hidden;
+            overflow-x: hidden;
         }
         * {
             font-family: 'Inter Variable', system-ui, sans-serif;
