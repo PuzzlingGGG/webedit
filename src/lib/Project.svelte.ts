@@ -17,3 +17,7 @@ export class Project {
         return txt;
     }
 }
+
+export type State = {
+    target: null | Element;
+}

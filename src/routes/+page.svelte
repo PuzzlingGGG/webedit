@@ -1,10 +1,15 @@
 <script lang="ts">
     import {Project} from "#lib/Project.svelte.ts";
+    import type {State} from "#lib/Project.svelte.ts";
     import Beside from "./reusables/Beside.svelte";
     import Topbar from "./editor/Topbar.svelte";
     import {Element} from "#lib/Element.svelte.ts";
+    import ElementSide from "./editor/ElementSide.svelte";
 
     let project: Project | null = $state(null);
+    let projstate: State = {
+        target: null
+    }
 </script>
 <svelte:head>
     {#if project == null}
@@ -29,7 +34,7 @@
                 name = "New Project";
             }
             project = new Project(name);
-            project.elements.push(new Element([])); // temp
+            project.elements.push(new Element([new Element([new Element([])]), new Element([])])); // temp
         }}>
             + New project
         </button>
@@ -43,6 +48,9 @@
 {:else}
     <div class="main nomid">
         <Topbar {project} />
+        <Beside otherstyles="flex: 1; align-items: stretch; justify-content: flex-start;">
+            <ElementSide {project} {projstate} />
+        </Beside>
     </div>
 {/if}
 
@@ -57,6 +65,7 @@
     }
     .nomid {
         justify-content: flex-start;
+        align-items: stretch;
     }
     button {
         background-color: #46C4F2;
