@@ -4,7 +4,11 @@
 </script>
 
 <div class="header">
-    <p>{project.name}</p>
+    <input type="text" bind:value={project.name} onblur={() => {
+        if (project.name.trim() === "") {
+            project.name = "Project";
+        }
+    }}>
 </div>
 
 <style>
@@ -17,5 +21,20 @@
         width: 100%;
         height: 35px;
         background-color: #383838;
+    }
+    input {
+        field-sizing: content;
+        min-width: 10px;
+        background-color: #00000000;
+        border:none;
+        color:white;
+        font-size:19px;
+    }
+    input:hover {
+        background-color: #ffffff49;
+    }
+    input:focus {
+        background-color: #ffffff;
+        color:black;
     }
 </style>

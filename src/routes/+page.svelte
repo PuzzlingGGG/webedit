@@ -2,6 +2,7 @@
     import {Project} from "#lib/Project.svelte.ts";
     import Beside from "./reusables/Beside.svelte";
     import Topbar from "./editor/Topbar.svelte";
+    import {Element} from "#lib/Element.svelte.ts";
 
     let project: Project | null = $state(null);
 </script>
@@ -28,6 +29,7 @@
                 name = "New Project";
             }
             project = new Project(name);
+            project.elements.push(new Element([])); // temp
         }}>
             + New project
         </button>
